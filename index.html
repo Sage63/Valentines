@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GiftniJanjan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-image: url('gif/background.gif');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: 'Press Start 2P', cursive;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .floating-block {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: transparent;
+            color: white;
+            padding: 40px 60px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 1000;
+            width: 80%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .greeting {
+            font-size: 48px;
+            margin-bottom: 30px;
+            animation: floatElement 3s ease-in-out infinite;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            display: inline;
+            text-transform: uppercase;
+        }
+
+        .question {
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            display: inline;
+            margin-left: 0;
+            animation: floatElement 3s ease-in-out infinite;
+            animation-delay: 0.5s;
+            white-space: nowrap;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(-50%, -50%) translateY(0px);
+            }
+            50% {
+                transform: translate(-50%, -50%) translateY(-15px);
+            }
+        }
+
+        @keyframes floatElement {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .button-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .button-container button {
+            min-width: 120px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            border: 3px solid white;
+            background-color: #FF1493;
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            animation: floatElement 3s ease-in-out infinite;
+        }
+
+        button:hover {
+            background-color: #FF69B4;
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .big-yes-btn {
+            padding: 30px 80px;
+            font-size: 32px;
+            display: none;
+        }
+
+        .no-cat-gif {
+            display: none;
+            width: 300px;
+            height: auto;
+            margin-top: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .scattered-cat {
+            position: fixed;
+            width: 150px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            display: none;
+            z-index: 999;
+            animation: fadeInBounce 0.5s ease-out;
+        }
+
+        @keyframes fadeInBounce {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(-10deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .heart-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 5px;
+            display: inline-block;
+            vertical-align: middle;
+            animation: throb 1s ease-in-out infinite;
+        }
+
+        @keyframes throb {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.3);
+            }
+        }
+
+        .yes-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            text-align: center;
+            min-height: 100vh;
+            height: 100vh;
+            width: 100%;
+            padding: 40px 20px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .yes-page.active {
+            display: flex;
+        }
+
+        .celebrate-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            z-index: 1200;
+            padding: 20px;
+        }
+
+        .celebrate-page.active {
+            display: flex;
+        }
+
+        .celebrate-box {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 520px;
+            background-color: rgba(0, 0, 0, 0.35);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .celebrate-title {
+            color: white;
+            font-size: 24px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .celebrate-gif {
+            width: 260px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .confetti-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            top: -20px;
+            width: 10px;
+            height: 16px;
+            border-radius: 2px;
+            opacity: 0.95;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(120vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .content-box {
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 60px;
+            width: 95%;
+            max-width: 1200px;
+            height: 600px;
+            display: flex;
+            gap: 60px;
+        }
+
+        .message-section {
+            flex: 1;
+            text-align: left;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .message-section.hidden {
+            display: none;
+        }
+
+        .content-box.icons-only {
+            justify-content: center;
+            align-items: center;
+        }
+
+        .icons-section {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+            justify-items: center;
+        }
+
+        .folder-icon {
+            width: 120px;
+            height: 120px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .folder-icon:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        .folder-item.opened .folder-icon {
+            opacity: 0.4;
+            filter: grayscale(100%);
+            animation: none;
+        }
+
+        .folder-item.opened .folder-label {
+            opacity: 0.5;
+        }
+
+        .folder-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .folder-label {
+            color: white;
+            font-size: 12px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .folder-reminder {
+            color: white;
+            font-size: 13px;
+            margin-bottom: 6px;
+            grid-column: 1 / -1;
+            justify-self: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        .typing-text {
+            overflow: visible;
+            white-space: normal;
+            padding-right: 5px;
+            display: block;
+            font-size: 18px !important;
+            min-height: 1.6em;
+        }
+
+        .typing-text.hidden {
+            display: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .surprise-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            text-align: center;
+            min-height: 100vh;
+            height: 100vh;
+            width: 100%;
+            padding: 40px 20px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .surprise-page.active {
+            display: flex;
+        }
+
+        #surprise1Page {
+            background-image: url('gif/surprise1bg.gif');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        #surprise2Page {
+            background-image: url('gif/surprise2bg.gif');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        #surprise1Page .image-grid {
+            background-color: rgba(25, 15, 45, 0.48);
+            border: 3px solid rgba(208, 171, 255, 0.7);
+        }
+
+        #surprise2Page .music-container {
+            width: 100%;
+            margin: 0 auto;
+            background-color: rgba(8, 35, 40, 0.5);
+            border: 3px solid rgba(122, 235, 255, 0.75);
+        }
+
+        .gallery-container {
+            width: 90%;
+            max-width: 1000px;
+            position: relative;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 100%;
+            padding: 80px 40px 40px 40px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+        }
+
+        .image-grid img:nth-child(1),
+        .image-grid img:nth-child(2) {
+            grid-column: span 2;
+        }
+
+        .image-grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        .back-btn {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px !important;
+            height: 40px !important;
+            object-fit: contain !important;
+            position: absolute !important;
+            top: 15px !important;
+            left: 15px !important;
+            z-index: 10 !important;
+            box-shadow: none !important;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.1) !important;
+        }
+
+        .music-container {
+            width: 90%;
+            max-width: 1000px;
+            position: relative;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 60px;
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            min-height: 500px;
+        }
+
+        .vinyl-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .vinyl-record {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1a1a1a 0%, #1a1a1a 30%, #333 31%, #1a1a1a 32%, #1a1a1a 45%, #2a2a2a 46%, #1a1a1a 47%, #1a1a1a 100%);
+            position: relative;
+            animation: spin 3s linear infinite;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vinyl-record::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FF1493 0%, #FF1493 40%, #8B0A50 60%, #1a1a1a 70%);
+            z-index: 2;
+        }
+
+        .vinyl-record::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #1a1a1a;
+            z-index: 3;
+        }
+
+        .album-cover {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .player-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            color: white;
+        }
+
+        .player-title {
+            font-size: 20px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .song-info {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .song-title {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #FF1493;
+        }
+
+        .song-artist {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #1DB954;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(29, 185, 84, 0.4);
+            position: relative;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(29, 185, 84, 0.6);
+        }
+
+        .play-button::before {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 25px solid white;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            margin-left: 5px;
+        }
+
+        .play-button.playing::before {
+            content: '';
+            width: 6px;
+            height: 25px;
+            background: white;
+            border: none;
+            margin-left: -8px;
+            box-shadow: none;
+        }
+
+        .play-button.playing::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 25px;
+            background: white;
+            margin-left: 8px;
+        }
+
+        .playlist {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .playlist-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .song-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .song-item:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .song-item.active {
+            border-color: #FF1493;
+            background-color: rgba(255, 20, 147, 0.2);
+        }
+
+        .song-item-title {
+            font-size: 14px;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .song-item-artist {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .surprise3-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            text-align: center;
+            min-height: 100vh;
+            height: 100vh;
+            width: 100%;
+            padding: 40px 20px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .surprise3-page.active {
+            display: flex;
+        }
+
+        .surprise3-container {
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            max-width: 600px;
+        }
+
+        .surprise3-gif {
+            width: 450px;
+            height: 450px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .surprise3-text {
+            color: white;
+            font-size: 24px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .proceed-btn, .choice-btn, .byebye-btn, .back-choice-btn {
+            padding: 20px 50px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 16px;
+            border: 3px solid white;
+            background-color: #FF1493;
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .proceed-btn:hover, .choice-btn:hover, .byebye-btn:hover, .back-choice-btn:hover {
+            background-color: #FF69B4;
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .choice-btn.disabled {
+            background-color: #666;
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .choice-container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .play-game-wrap {
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .play-game-btn {
+            padding: 16px 42px;
+            font-size: 14px;
+        }
+
+        .cat-game-page {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1300;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.35);
+        }
+
+        .cat-game-page.active {
+            display: flex;
+        }
+
+        .cat-game-shell {
+            width: min(980px, 96vw);
+            background: linear-gradient(180deg, rgba(23, 18, 34, 0.72) 0%, rgba(8, 8, 20, 0.65) 100%);
+            border: 3px solid rgba(255, 255, 255, 0.58);
+            border-radius: 20px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(2px);
+        }
+
+        .cat-game-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .game-back-btn {
+            padding: 10px 18px;
+            font-size: 10px;
+        }
+
+        .game-status {
+            color: white;
+            font-size: 12px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+            text-transform: uppercase;
+            text-align: right;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 9px 12px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+        }
+
+        .cat-game-track {
+            position: relative;
+            overflow: hidden;
+            height: clamp(280px, 50vh, 420px);
+            border-radius: 14px;
+            border: 3px solid rgba(255, 255, 255, 0.55);
+            background-image: url('game/gamebackground.jpeg');
+            background-size: auto 100%;
+            background-position: center bottom;
+            background-repeat: repeat-x;
+            background-color: rgba(0, 0, 0, 0.2);
+            animation: moveTrackBackground 12s linear infinite;
+        }
+
+        .cat-game-track.stopped {
+            animation-play-state: paused;
+        }
+
+        @keyframes moveTrackBackground {
+            0% {
+                background-position: 0 bottom;
+            }
+            100% {
+                background-position: -900px bottom;
+            }
+        }
+
+        .cat-game-ground {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 24px;
+            height: 4px;
+            background: transparent;
+            z-index: 2;
+        }
+
+        .runner-cat {
+            position: absolute;
+            left: 18%;
+            width: clamp(72px, 12vw, 110px);
+            height: auto;
+            bottom: 28px;
+            user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+            transform: scaleX(-1);
+            transform-origin: center;
+            z-index: 3;
+            backface-visibility: hidden;
+        }
+
+        .runner-cat.crying {
+            filter: none;
+            clip-path: inset(0 4px 0 4px);
+            transform: scaleX(1);
+        }
+
+        .game-obstacle {
+            position: absolute;
+            bottom: 28px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+            z-index: 3;
+        }
+
+        .game-obstacle.rock {
+            background: radial-gradient(circle at 30% 28%, #d0d0d0 0%, #7f7f7f 45%, #555 100%);
+            border: 2px solid rgba(28, 28, 28, 0.55);
+        }
+
+        .game-obstacle.stump {
+            background: linear-gradient(180deg, #8b5a2b 0%, #5e3b1f 100%);
+            border: 2px solid rgba(45, 28, 10, 0.65);
+            border-radius: 8px;
+        }
+
+        .game-obstacle.bush {
+            background: radial-gradient(circle at 45% 35%, #83c85f 0%, #4f8d37 55%, #396a27 100%);
+            border: 2px solid rgba(40, 80, 35, 0.75);
+            border-radius: 16px;
+        }
+
+        .finish-line {
+            position: absolute;
+            bottom: 28px;
+            width: 6px;
+            height: 130px;
+            background: repeating-linear-gradient(
+                to bottom,
+                white 0 10px,
+                #ff1493 10px 20px
+            );
+            border-radius: 2px;
+            z-index: 2;
+        }
+
+        .game-heart {
+            position: absolute;
+            width: clamp(46px, 8vw, 66px);
+            height: auto;
+            bottom: 34px;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .game-heart.collected {
+            animation: heartCollect 0.6s ease forwards;
+        }
+
+        @keyframes heartCollect {
+            0% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+            60% {
+                transform: scale(1.4) translateY(-24px) rotate(12deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.2) translateY(-44px) rotate(28deg);
+                opacity: 0;
+            }
+        }
+
+        .game-message {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: clamp(12px, 2vw, 18px);
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.35);
+            display: none;
+            white-space: nowrap;
+            z-index: 4;
+        }
+
+        .game-message.centered {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .jump-btn,
+        .restart-btn {
+            padding: 12px 24px;
+            font-size: 12px;
+        }
+
+        .restart-btn {
+            display: none;
+        }
+
+        /* Tablet Responsive */
+        @media (max-width: 768px) {
+            .greeting {
+                font-size: 32px;
+            }
+
+            .question {
+                font-size: 18px;
+            }
+
+            .content-box {
+                padding: 30px;
+                height: auto;
+                min-height: auto;
+                flex-direction: column;
+            }
+
+            .image-grid {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 60px 20px 20px 20px;
+            }
+
+            .music-container {
+                flex-direction: column;
+                padding: 40px 30px;
+                gap: 40px;
+            }
+
+            .vinyl-record {
+                width: 250px;
+                height: 250px;
+            }
+
+            .album-cover {
+                width: 150px;
+                height: 150px;
+            }
+
+            .folder-icon {
+                width: 100px;
+                height: 100px;
+            }
+
+            .surprise3-gif {
+                width: 350px;
+                height: 350px;
+            }
+
+            .surprise3-container {
+                padding: 40px;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            .celebrate-box {
+                width: 94%;
+                padding: 28px 18px;
+            }
+
+            .celebrate-title {
+                font-size: 18px;
+            }
+
+            .celebrate-gif {
+                width: 210px;
+                height: 210px;
+            }
+
+            .surprise-page {
+                justify-content: flex-start;
+                align-items: center;
+                min-height: 100dvh;
+                height: 100dvh;
+                padding-top: calc(env(safe-area-inset-top, 0px) + 78px);
+            }
+
+            .floating-block {
+                width: 90%;
+                padding: 30px 20px;
+            }
+
+            .greeting {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+
+            .question {
+                font-size: 14px;
+                white-space: normal;
+            }
+
+            .heart-icon {
+                width: 30px;
+                height: 30px;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 12px;
+            }
+
+            .button-container {
+                gap: 20px;
+            }
+
+            .button-container button {
+                min-width: 100px;
+            }
+
+            .big-yes-btn {
+                padding: 20px 40px;
+                font-size: 20px;
+            }
+
+            .no-cat-gif {
+                width: 200px;
+            }
+
+            .scattered-cat {
+                width: 100px;
+            }
+
+            .content-box {
+                padding: 20px;
+                width: 95%;
+                gap: 30px;
+                height: auto;
+                min-height: auto;
+            }
+
+            .message-section h2 {
+                font-size: 18px !important;
+            }
+
+            .typing-text {
+                font-size: 12px !important;
+            }
+
+            .icons-section {
+                gap: 20px;
+            }
+
+            .folder-icon {
+                width: 80px;
+                height: 80px;
+            }
+
+            .folder-label {
+                font-size: 10px;
+            }
+
+            .gallery-container {
+                width: 95%;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr;
+                padding: 50px 15px 15px 15px;
+                gap: 15px;
+            }
+
+            .image-grid img:nth-child(1),
+            .image-grid img:nth-child(2) {
+                grid-column: span 1;
+            }
+
+            .image-grid img {
+                height: 200px;
+            }
+
+            .back-btn {
+                width: 35px !important;
+                height: 35px !important;
+                position: fixed !important;
+                top: calc(env(safe-area-inset-top, 0px) + 18px) !important;
+                left: 10px !important;
+                bottom: auto !important;
+                z-index: 2000 !important;
+            }
+
+            .music-container {
+                width: 95%;
+                padding: 30px 20px;
+                gap: 30px;
+                min-height: auto;
+            }
+
+            .vinyl-record {
+                width: 200px;
+                height: 200px;
+            }
+
+            .vinyl-record::before {
+                width: 60px;
+                height: 60px;
+            }
+
+            .vinyl-record::after {
+                width: 15px;
+                height: 15px;
+            }
+
+            .album-cover {
+                width: 120px;
+                height: 120px;
+            }
+
+            .player-title {
+                font-size: 14px;
+            }
+
+            .song-title {
+                font-size: 16px;
+            }
+
+            .song-artist {
+                font-size: 12px;
+            }
+
+            .play-button {
+                width: 60px;
+                height: 60px;
+            }
+
+            .play-button::before {
+                border-left-width: 18px;
+                border-top-width: 12px;
+                border-bottom-width: 12px;
+            }
+
+            .play-button.playing::before {
+                width: 5px;
+                height: 20px;
+                margin-left: -6px;
+            }
+
+            .play-button.playing::after {
+                width: 5px;
+                height: 20px;
+                margin-left: 6px;
+            }
+
+            .playlist-title {
+                font-size: 12px;
+            }
+
+            .song-item {
+                padding: 12px;
+            }
+
+            .song-item-title {
+                font-size: 12px;
+            }
+
+            .song-item-artist {
+                font-size: 9px;
+            }
+
+            .surprise3-container {
+                padding: 30px 20px;
+                max-width: 90%;
+            }
+
+            .surprise3-gif {
+                width: 280px;
+                height: 280px;
+            }
+
+            .surprise3-text {
+                font-size: 18px;
+            }
+
+            .proceed-btn, .choice-btn, .byebye-btn, .back-choice-btn {
+                padding: 15px 35px;
+                font-size: 14px;
+            }
+
+            .choice-container {
+                width: 100%;
+                gap: 12px;
+                flex-wrap: nowrap;
+            }
+
+            .choice-container .choice-btn {
+                flex: 1;
+                min-width: 0;
+                padding: 14px 10px;
+                font-size: 11px;
+            }
+
+            .play-game-btn {
+                padding: 14px 30px;
+                font-size: 12px;
+            }
+
+            .cat-game-page {
+                padding: 10px;
+            }
+
+            .cat-game-shell {
+                width: 100%;
+                padding: 10px;
+                gap: 10px;
+            }
+
+            .cat-game-top {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .game-back-btn {
+                padding: 9px 14px;
+                font-size: 9px;
+            }
+
+            .game-status {
+                flex: 1;
+                min-width: 0;
+                font-size: 9px;
+                text-align: center;
+                line-height: 1.45;
+            }
+
+            .cat-game-track {
+                height: 50dvh;
+                min-height: 300px;
+            }
+
+            .cat-game-ground,
+            .runner-cat,
+            .game-obstacle,
+            .finish-line {
+                bottom: 18px;
+            }
+
+            .runner-cat {
+                width: clamp(64px, 18vw, 88px);
+            }
+
+            .finish-line {
+                height: 95px;
+            }
+
+            .game-heart {
+                bottom: 24px;
+                width: clamp(44px, 14vw, 56px);
+            }
+
+            .game-message {
+                top: 8px;
+                font-size: 11px;
+                max-width: 92%;
+                white-space: normal;
+            }
+
+            .jump-btn,
+            .restart-btn {
+                padding: 10px 18px;
+                font-size: 10px;
+            }
+        }
+
+        /* Extra Small Mobile */
+        @media (max-width: 360px) {
+            .greeting {
+                font-size: 20px;
+            }
+
+            .question {
+                font-size: 12px;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 10px;
+            }
+
+            .surprise3-gif {
+                width: 240px;
+                height: 240px;
+            }
+
+            .vinyl-record {
+                width: 180px;
+                height: 180px;
+            }
+
+            .album-cover {
+                width: 100px;
+                height: 100px;
+            }
+
+            .folder-icon {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-block" id="mainSection">
+        <div><span class="greeting">Happy Valentine's Day my pangga!<img src="icons/heart.png" alt="Heart" class="heart-icon"></span><br><br><br><br><span class="question">Will you be my valentine?</span></div>
+        <div class="button-container" id="initialButtons">
+            <button onclick="handleYes()">Yes</button>
+            <button onclick="handleNo()">No</button>
+        </div>
+        <div id="noSection" style="display: none; text-align: center;">
+            <button class="big-yes-btn" onclick="handleYes()">YES</button>
+            <img src="gif/NoCat.gif" alt="No Cat" class="no-cat-gif">
+        </div>
+    </div>
+
+    <img src="gif/nocat1.gif" alt="Scattered Cat 1" class="scattered-cat" id="scatteredCat1">
+    <img src="gif/nocat2.gif" alt="Scattered Cat 2" class="scattered-cat" id="scatteredCat2">
+    <img src="gif/nocat3.gif" alt="Scattered Cat 3" class="scattered-cat" id="scatteredCat3">
+    <img src="gif/nocat4.gif" alt="Scattered Cat 4" class="scattered-cat" id="scatteredCat4">
+
+    <div class="celebrate-page" id="celebratePage">
+        <div class="confetti-layer" id="confettiLayer"></div>
+        <div class="celebrate-box">
+            <div class="celebrate-title">I KNOW!</div>
+            <img src="gif/iknow.gif" alt="I Know Cat" class="celebrate-gif">
+            <button class="proceed-btn" onclick="showYesPage()">Continue</button>
+        </div>
+    </div>
+
+    <div class="yes-page" id="yesPage">
+        <div class="content-box" id="contentBox">
+            <div class="message-section" id="messageSection">
+                <h2 style="font-size: 24px; margin-bottom: 20px; text-transform: uppercase;">For You</h2>
+                <p class="typing-text" style="margin-bottom: 15px; line-height: 1.6; font-size: 14px;">Hey my love, I wanted to tell you how much you mean to me. Every moment with you is special, and I can't imagine my life without you.</p>
+                <p class="typing-text hidden" style="font-size: 12px; line-height: 1.6; margin-top: 20px;">
+                    I promise to love you with all my heart. Happy Valentine's Day, my pangga! 💕
+                </p>
+            </div>
+            <div class="icons-section">
+                <p class="folder-reminder">Open each folder, my love 💌</p>
+                <div class="folder-item" id="folder1" onclick="openSurprise1()">
+                    <img src="icons/surprise1.png" alt="Folder 1" class="folder-icon">
+                    <span class="folder-label">surprise 1</span>
+                </div>
+                <div class="folder-item" id="folder2" onclick="openSurprise2()">
+                    <img src="icons/surprise2.png" alt="Folder 2" class="folder-icon">
+                    <span class="folder-label">surprise 2</span>
+                </div>
+                <div class="folder-item" id="folder3" onclick="openSurprise3()">
+                    <img src="icons/surprise3.png" alt="Folder 3" class="folder-icon">
+                    <span class="folder-label">surprise 3</span>
+                </div>
+            </div>
+        </div>
+        <div class="play-game-wrap">
+            <button class="play-game-btn" onclick="openCatGame()">Play Game</button>
+        </div>
+    </div>
+
+    <div class="cat-game-page" id="catGamePage">
+        <div class="cat-game-shell">
+            <div class="cat-game-top">
+                <button class="game-back-btn" onclick="closeCatGame()">Back</button>
+                <div class="game-status" id="gameStatus">Reach the heart. One life only.</div>
+            </div>
+            <div class="cat-game-track" id="catGameTrack" onclick="handleTrackTap(event)">
+                <div class="cat-game-ground"></div>
+                <img src="game/runningcat.gif" alt="Running Cat" class="runner-cat" id="runnerCat">
+                <div class="finish-line" id="finishLine"></div>
+                <img src="game/gameheart.gif" alt="Finish Heart" class="game-heart" id="gameHeart">
+                <div class="game-message" id="gameMessage"></div>
+            </div>
+            <div class="game-controls">
+                <button class="jump-btn" onclick="jumpCat()">Jump</button>
+                <button class="restart-btn" onclick="startCatGame()">Restart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="surprise-page" id="surprise1Page">
+        <h2 style="color: #f4deff; font-size: 32px; margin-bottom: 30px; text-transform: uppercase; text-shadow: 2px 2px 8px rgba(32, 0, 50, 0.8);">Our Photo Gallery</h2>
+        <div class="gallery-container">
+            <img src="icons/backbutton.png" alt="Back" class="back-btn" onclick="backToYesPage()">
+            <div class="image-grid">
+                <img src="img/holdinghands.png" alt="Memory 1">
+                <img src="img/enchanted.png" alt="Memory 2">
+                <img src="img/alaminos.png" alt="Memory 3">
+                <img src="img/malico.png" alt="Memory 4">
+                <img src="img/motor.png" alt="Memory 5">
+                <img src="img/selfie.png" alt="Memory 6">
+            </div>
+        </div>
+    </div>
+
+    <div class="surprise-page" id="surprise2Page">
+        <h2 style="color: #dbfdff; font-size: 32px; margin-bottom: 30px; text-transform: uppercase; text-shadow: 2px 2px 8px rgba(0, 40, 50, 0.85);">Music For You</h2>
+        <div class="gallery-container">
+            <img src="icons/backbutton.png" alt="Back" class="back-btn" onclick="backToYesPage()">
+            <div class="music-container">
+                <div class="vinyl-section">
+                    <div class="vinyl-record">
+                        <img id="albumCover" class="album-cover" src="img/fitterkarma.jpg" alt="Album Cover">
+                    </div>
+                </div>
+                <div class="player-section">
+                    <div class="player-title">Now Playing</div>
+                    <div class="song-info">
+                        <div class="song-title" id="currentSongTitle">Pag-Ibig ay Kanibalismo II</div>
+                        <div class="song-artist" id="currentSongArtist">fitterkarma</div>
+                        <button class="play-button" id="playButton" onclick="togglePlay()"></button>
+                    </div>
+                    <div class="playlist">
+                        <div class="playlist-title">Playlist</div>
+                        <div class="song-item active" onclick="selectSong(0)">
+                            <div class="song-item-title">Pag-Ibig ay Kanibalismo II</div>
+                            <div class="song-item-artist">fitterkarma</div>
+                        </div>
+                        <div class="song-item" onclick="selectSong(1)">
+                            <div class="song-item-title">Balisong</div>
+                            <div class="song-item-artist">Rico Blanco</div>
+                        </div>
+                        <div class="song-item" onclick="selectSong(2)">
+                            <div class="song-item-title">Always</div>
+                            <div class="song-item-artist">Daniel Caesar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="surprise3-page" id="surprise3IntroPage">
+        <div class="surprise3-container">
+            <img src="gif/cathearteye.gif" alt="Heart Eye Cat" class="surprise3-gif">
+            <div class="surprise3-text">1 More Surprise!</div>
+            <button class="proceed-btn" onclick="showSurprise3Choice()">Proceed</button>
+        </div>
+    </div>
+
+    <div class="surprise3-page" id="surprise3ChoicePage">
+        <div class="surprise3-container">
+            <div class="surprise3-text">Choose One!</div>
+            <div class="choice-container">
+                <button class="choice-btn" id="flowerBtn" onclick="showFlower()">Flower</button>
+                <button class="choice-btn" id="kissBtn" onclick="showKiss()">Kiss</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="surprise3-page" id="surprise3FlowerPage">
+        <div class="surprise3-container">
+            <div class="surprise3-text">Flowers For You!</div>
+            <img src="gif/catflower.gif" alt="Cat with Flower" class="surprise3-gif">
+            <button class="back-choice-btn" id="flowerBackBtn" onclick="backToChoice('flower')" style="display: none;">Back</button>
+            <button class="byebye-btn" id="flowerByeBtn" onclick="showOutro()" style="display: none;">Bye Bye</button>
+        </div>
+    </div>
+
+    <div class="surprise3-page" id="surprise3KissPage">
+        <div class="surprise3-container">
+            <div class="surprise3-text">Mwah!</div>
+            <img src="gif/catkiss.gif" alt="Cat Kiss" class="surprise3-gif">
+            <button class="back-choice-btn" id="kissBackBtn" onclick="backToChoice('kiss')" style="display: none;">Back</button>
+            <button class="byebye-btn" id="kissByeBtn" onclick="showOutro()" style="display: none;">Bye Bye</button>
+        </div>
+    </div>
+
+    <div class="surprise3-page" id="surprise3OutroPage">
+        <div class="surprise3-container">
+            <img src="gif/outrocat.gif" alt="Outro Cat" class="surprise3-gif">
+            <div class="surprise3-text">Thank You My Darling! ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        function handleYes() {
+            // Hide main section
+            document.getElementById('mainSection').style.display = 'none';
+            
+            // Hide scattered cats
+            document.getElementById('scatteredCat1').style.display = 'none';
+            document.getElementById('scatteredCat2').style.display = 'none';
+            document.getElementById('scatteredCat3').style.display = 'none';
+            document.getElementById('scatteredCat4').style.display = 'none';
+            
+            // Show celebration page first
+            document.getElementById('celebratePage').classList.add('active');
+            launchConfetti();
+        }
+
+        function showYesPage() {
+            document.getElementById('celebratePage').classList.remove('active');
+            document.getElementById('yesPage').classList.add('active');
+            typeText();
+        }
+
+        function launchConfetti() {
+            const confettiLayer = document.getElementById('confettiLayer');
+            const colors = ['#FF1493', '#FF69B4', '#FFD700', '#FFFFFF', '#87CEFA'];
+            confettiLayer.innerHTML = '';
+
+            for (let i = 0; i < 48; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDelay = `${Math.random() * 0.5}s`;
+                piece.style.animationDuration = `${2.1 + Math.random() * 1.3}s`;
+                confettiLayer.appendChild(piece);
+            }
+
+            setTimeout(() => {
+                confettiLayer.innerHTML = '';
+            }, 4000);
+        }
+
+        function handleNo() {
+            // Hide initial buttons
+            document.getElementById('initialButtons').style.display = 'none';
+            
+            // Show big yes button and NoCat gif
+            document.getElementById('noSection').style.display = 'block';
+            document.querySelector('.big-yes-btn').style.display = 'inline-block';
+            document.querySelector('.no-cat-gif').style.display = 'block';
+            
+            // Show scattered cats at random positions
+            const scatteredCats = [
+                { id: 'scatteredCat1', top: '10%', left: '15%' },
+                { id: 'scatteredCat2', top: '70%', left: '80%' },
+                { id: 'scatteredCat3', top: '20%', right: '10%' },
+                { id: 'scatteredCat4', bottom: '15%', left: '20%' }
+            ];
+            
+            scatteredCats.forEach((cat, index) => {
+                setTimeout(() => {
+                    const catElement = document.getElementById(cat.id);
+                    if (cat.top) catElement.style.top = cat.top;
+                    if (cat.bottom) catElement.style.bottom = cat.bottom;
+                    if (cat.left) catElement.style.left = cat.left;
+                    if (cat.right) catElement.style.right = cat.right;
+                    catElement.style.display = 'block';
+                }, index * 150); // Stagger appearance
+            });
+        }
+
+        function typeText() {
+            const elements = document.querySelectorAll('.typing-text');
+            
+            function typeElement(element, callback) {
+                const text = element.textContent;
+                element.textContent = '';
+                element.classList.remove('hidden');
+                let charIndex = 0;
+
+                function type() {
+                    if (charIndex < text.length) {
+                        element.textContent += text[charIndex];
+                        charIndex++;
+                        setTimeout(type, 15); 
+                    } else if (callback) {
+                        callback();
+                    }
+                }
+                type();
+            }
+
+            // Type first element, then second
+            if (elements.length > 0) {
+                typeElement(elements[0], () => {
+                    if (elements.length > 1) {
+                        setTimeout(() => {
+                            typeElement(elements[1]);
+                        }, 500); 
+                    }
+                });
+            }
+        }
+
+        // Audio element
+        let audio = new Audio();
+        audio.preload = 'metadata';
+        audio.playsInline = true;
+        audio.setAttribute('playsinline', '');
+        let isPlaying = false;
+
+        // Song data with audio paths, chorus start times (in seconds), and cover images
+        const songs = [
+            {
+                title: 'Pag-Ibig ay Kanibalismo II',
+                artist: 'fitterkarma',
+                audioPath: 'audio/Pag-Ibig ay Kanibalismo II - fitterkarma.mp3',
+                chorusStart: 67,
+                coverImage: 'img/fitterkarma.jpg'
+            },
+            {
+                title: 'Balisong',
+                artist: 'Rico Blanco',
+                audioPath: 'audio/Balisong  - Rico Blanco.mp3',
+                chorusStart: 94,
+                coverImage: 'img/ricoblanco.jpg'
+            },
+            {
+                title: 'Always',
+                artist: 'Daniel Caesar',
+                audioPath: 'audio/Always - Daniel Caesar.mp3',
+                chorusStart: 15,
+                coverImage: 'img/danielceasar.jpg'
+            }
+        ];
+
+        // Track opened surprises
+        const openedSurprises = new Set();
+        let currentSongIndex = 0;
+        const songBlobCache = new Map();
+
+        async function getSongSourceUrl(song) {
+            if (songBlobCache.has(song.audioPath)) {
+                return songBlobCache.get(song.audioPath);
+            }
+
+            const response = await fetch(song.audioPath, { cache: 'force-cache' });
+            if (!response.ok) {
+                throw new Error('Failed to fetch song');
+            }
+
+            const songBlob = await response.blob();
+            const blobUrl = URL.createObjectURL(songBlob);
+            songBlobCache.set(song.audioPath, blobUrl);
+            return blobUrl;
+        }
+
+        async function setSongSource(index) {
+            const song = songs[index];
+
+            try {
+                audio.src = await getSongSourceUrl(song);
+            } catch {
+                audio.src = song.audioPath;
+            }
+
+            audio.load();
+
+            const applyChorusStart = () => {
+                if (!Number.isNaN(song.chorusStart)) {
+                    audio.currentTime = song.chorusStart;
+                }
+            };
+
+            if (audio.readyState >= 1) {
+                applyChorusStart();
+            } else {
+                audio.addEventListener('loadedmetadata', applyChorusStart, { once: true });
+            }
+        }
+
+        function safePlay() {
+            const playButton = document.getElementById('playButton');
+            const playPromise = audio.play();
+
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise
+                    .then(() => {
+                        playButton.classList.add('playing');
+                        isPlaying = true;
+                    })
+                    .catch(() => {
+                        playButton.classList.remove('playing');
+                        isPlaying = false;
+                    });
+            } else {
+                playButton.classList.add('playing');
+                isPlaying = true;
+            }
+        }
+
+        async function selectSong(index) {
+            // Stop current song
+            audio.pause();
+            isPlaying = false;
+            document.getElementById('playButton').classList.remove('playing');
+            
+            // Update current song
+            currentSongIndex = index;
+            document.getElementById('currentSongTitle').textContent = songs[index].title;
+            document.getElementById('currentSongArtist').textContent = songs[index].artist;
+            document.getElementById('albumCover').src = songs[index].coverImage;
+            
+            // Load new song and set to chorus
+            await setSongSource(index);
+            
+            // Update active state
+            const songItems = document.querySelectorAll('.song-item');
+            songItems.forEach((item, i) => {
+                if (i === index) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Auto play
+            safePlay();
+        }
+
+        async function togglePlay() {
+            const playButton = document.getElementById('playButton');
+            
+            if (isPlaying) {
+                audio.pause();
+                playButton.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                // If audio source is not set, load the current song
+                if (!audio.src || audio.src === '') {
+                    await setSongSource(currentSongIndex);
+                }
+                
+                safePlay();
+            }
+        }
+
+        // Handle audio end
+        audio.addEventListener('ended', () => {
+            isPlaying = false;
+            document.getElementById('playButton').classList.remove('playing');
+        });
+
+        window.addEventListener('beforeunload', () => {
+            songBlobCache.forEach((blobUrl) => {
+                URL.revokeObjectURL(blobUrl);
+            });
+            songBlobCache.clear();
+        });
+
+        function openSurprise1() {
+            // Mark surprise 1 as opened
+            openedSurprises.add(1);
+            document.getElementById('folder1').classList.add('opened');
+            
+            // Hide yes page
+            document.getElementById('yesPage').classList.remove('active');
+            
+            // Show surprise 1 page
+            document.getElementById('surprise1Page').classList.add('active');
+        }
+
+        function openSurprise2() {
+            // Mark surprise 2 as opened
+            openedSurprises.add(2);
+            document.getElementById('folder2').classList.add('opened');
+            
+            // Hide yes page
+            document.getElementById('yesPage').classList.remove('active');
+            
+            // Show surprise 2 page
+            document.getElementById('surprise2Page').classList.add('active');
+            
+            // Stop any playing audio
+            audio.pause();
+            isPlaying = false;
+            document.getElementById('playButton').classList.remove('playing');
+            
+            // Reset to first song
+            currentSongIndex = 0;
+            document.getElementById('currentSongTitle').textContent = songs[0].title;
+            document.getElementById('currentSongArtist').textContent = songs[0].artist;
+            document.getElementById('albumCover').src = songs[0].coverImage;
+            setSongSource(0);
+            
+            const songItems = document.querySelectorAll('.song-item');
+            songItems.forEach((item, i) => {
+                if (i === 0) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        function openSurprise3() {
+            // Mark surprise 3 as opened
+            openedSurprises.add(3);
+            document.getElementById('folder3').classList.add('opened');
+            
+            // Reset choice tracking
+            surprise3Choices = [];
+            document.getElementById('flowerBtn').classList.remove('disabled');
+            document.getElementById('kissBtn').classList.remove('disabled');
+            
+            // Reset all buttons to hidden state
+            document.getElementById('flowerBackBtn').style.display = 'none';
+            document.getElementById('flowerByeBtn').style.display = 'none';
+            document.getElementById('kissBackBtn').style.display = 'none';
+            document.getElementById('kissByeBtn').style.display = 'none';
+            
+            // Hide yes page
+            document.getElementById('yesPage').classList.remove('active');
+            
+            // Show surprise 3 intro page
+            document.getElementById('surprise3IntroPage').classList.add('active');
+        }
+
+        // Track surprise 3 choices
+        let surprise3Choices = [];
+
+        function showSurprise3Choice() {
+            document.getElementById('surprise3IntroPage').classList.remove('active');
+            document.getElementById('surprise3ChoicePage').classList.add('active');
+        }
+
+        function showFlower() {
+            document.getElementById('surprise3ChoicePage').classList.remove('active');
+            document.getElementById('surprise3FlowerPage').classList.add('active');
+            
+            // Check if kiss button is disabled (meaning this is the second choice)
+            if (document.getElementById('kissBtn').classList.contains('disabled')) {
+                // This is the second/last choice - show bye bye button
+                document.getElementById('flowerBackBtn').style.display = 'none';
+                document.getElementById('flowerByeBtn').style.display = 'inline-block';
+            } else {
+                // This is the first choice - show back button
+                document.getElementById('flowerBackBtn').style.display = 'inline-block';
+                document.getElementById('flowerByeBtn').style.display = 'none';
+            }
+        }
+
+        function showKiss() {
+            document.getElementById('surprise3ChoicePage').classList.remove('active');
+            document.getElementById('surprise3KissPage').classList.add('active');
+            
+            // Check if flower button is disabled (meaning this is the second choice)
+            if (document.getElementById('flowerBtn').classList.contains('disabled')) {
+                // This is the second/last choice - show bye bye button
+                document.getElementById('kissBackBtn').style.display = 'none';
+                document.getElementById('kissByeBtn').style.display = 'inline-block';
+            } else {
+                // This is the first choice - show back button
+                document.getElementById('kissBackBtn').style.display = 'inline-block';
+                document.getElementById('kissByeBtn').style.display = 'none';
+            }
+        }
+
+        function backToChoice(fromChoice) {
+            // Remove the last choice
+            surprise3Choices.pop();
+            
+            // Hide the current page
+            if (fromChoice === 'flower') {
+                document.getElementById('surprise3FlowerPage').classList.remove('active');
+                document.getElementById('flowerBtn').classList.add('disabled');
+            } else {
+                document.getElementById('surprise3KissPage').classList.remove('active');
+                document.getElementById('kissBtn').classList.add('disabled');
+            }
+            
+            // Show choice page
+            document.getElementById('surprise3ChoicePage').classList.add('active');
+        }
+
+        function showOutro() {
+            document.getElementById('surprise3FlowerPage').classList.remove('active');
+            document.getElementById('surprise3KissPage').classList.remove('active');
+            document.getElementById('surprise3OutroPage').classList.add('active');
+        }
+
+        function backToYesPage() {
+            // Stop audio when going back
+            audio.pause();
+            isPlaying = false;
+            document.getElementById('playButton').classList.remove('playing');
+            
+            // Hide all surprise pages
+            document.getElementById('surprise1Page').classList.remove('active');
+            document.getElementById('surprise2Page').classList.remove('active');
+            document.getElementById('surprise3IntroPage').classList.remove('active');
+            document.getElementById('surprise3ChoicePage').classList.remove('active');
+            document.getElementById('surprise3FlowerPage').classList.remove('active');
+            document.getElementById('surprise3KissPage').classList.remove('active');
+            document.getElementById('surprise3OutroPage').classList.remove('active');
+            
+            // Show yes page
+            document.getElementById('yesPage').classList.add('active');
+            
+            // Hide message section, show only icons
+            document.getElementById('messageSection').classList.add('hidden');
+            document.getElementById('contentBox').classList.add('icons-only');
+        }
+
+        const jumpSfxA = new Audio('game/jumpingsfx.mp3');
+        const jumpSfxB = new Audio('game/jumpingsfx.mp3');
+        const jumpSfxC = new Audio('game/jumpingsfx.mp3');
+        const gameOverSfx = new Audio('game/gameroversfx.mp3');
+        const collectSfx = new Audio('game/collectsfx.mp3');
+        const winnerSfx = new Audio('game/winnersfx.mp3');
+        const jumpSfxPool = [jumpSfxA, jumpSfxB, jumpSfxC];
+        let jumpSfxIndex = 0;
+        let gameAudioPrimed = false;
+
+        [jumpSfxA, jumpSfxB, jumpSfxC, gameOverSfx, collectSfx, winnerSfx].forEach((sound) => {
+            sound.preload = 'auto';
+        });
+
+        gameOverSfx.loop = true;
+
+        const catGame = {
+            rafId: null,
+            active: false,
+            over: false,
+            won: false,
+            allowJumpSfx: false,
+            jumpHeld: false,
+            lastJumpSfxAt: 0,
+            nextJumpInputTime: 0,
+            winnerTimeoutId: null,
+            catY: 0,
+            catVelY: 0,
+            groundY: 20,
+            worldSpeed: 7,
+            gravity: 1,
+            jumpPower: 16,
+            obstacleSpawnMs: 1050,
+            obstacleTimer: 0,
+            lastTime: 0,
+            distance: 0,
+            finishDistance: 2600,
+            finishX: 0,
+            heartCollected: false,
+            obstacles: []
+        };
+
+        function playSfx(sound) {
+            sound.currentTime = 0;
+            sound.play().catch(() => {});
+        }
+
+        function playJumpSfx() {
+            if (!catGame.allowJumpSfx || !catGame.active || catGame.over || catGame.won) {
+                return;
+            }
+
+            const now = performance.now();
+            if (now - catGame.lastJumpSfxAt < 90) {
+                return;
+            }
+            catGame.lastJumpSfxAt = now;
+
+            const soundToPlay = jumpSfxPool[0];
+            jumpSfxPool.forEach((sound, index) => {
+                if (index !== 0) {
+                    sound.pause();
+                    sound.currentTime = 0;
+                }
+            });
+            soundToPlay.pause();
+            soundToPlay.currentTime = 0;
+            soundToPlay.play().catch(() => {});
+        }
+
+        function primeGameAudio() {
+            if (gameAudioPrimed) {
+                return;
+            }
+
+            gameAudioPrimed = true;
+            [gameOverSfx, collectSfx, winnerSfx].forEach((sound) => {
+                sound.muted = true;
+                const playPromise = sound.play();
+
+                if (playPromise && typeof playPromise.then === 'function') {
+                    playPromise
+                        .then(() => {
+                            sound.pause();
+                            sound.currentTime = 0;
+                            sound.muted = false;
+                        })
+                        .catch(() => {
+                            sound.muted = false;
+                        });
+                } else {
+                    sound.pause();
+                    sound.currentTime = 0;
+                    sound.muted = false;
+                }
+            });
+        }
+
+        function stopAllGameSfx() {
+            [jumpSfxA, jumpSfxB, jumpSfxC, gameOverSfx, collectSfx, winnerSfx].forEach((sound) => {
+                sound.pause();
+                sound.currentTime = 0;
+            });
+        }
+
+        function openCatGame() {
+            primeGameAudio();
+            document.getElementById('yesPage').classList.remove('active');
+            document.getElementById('catGamePage').classList.add('active');
+            startCatGame();
+        }
+
+        function closeCatGame() {
+            stopCatGameLoop();
+            catGame.allowJumpSfx = false;
+            if (catGame.winnerTimeoutId) {
+                clearTimeout(catGame.winnerTimeoutId);
+                catGame.winnerTimeoutId = null;
+            }
+            stopAllGameSfx();
+            document.getElementById('catGamePage').classList.remove('active');
+            document.getElementById('yesPage').classList.add('active');
+        }
+
+        function stopCatGameLoop() {
+            if (catGame.rafId) {
+                cancelAnimationFrame(catGame.rafId);
+                catGame.rafId = null;
+            }
+            catGame.active = false;
+        }
+
+        function startCatGame() {
+            const track = document.getElementById('catGameTrack');
+            const cat = document.getElementById('runnerCat');
+            const groundLine = track.querySelector('.cat-game-ground');
+            const finishLine = document.getElementById('finishLine');
+            const heart = document.getElementById('gameHeart');
+            const status = document.getElementById('gameStatus');
+            const message = document.getElementById('gameMessage');
+            const jumpButton = document.querySelector('.jump-btn');
+            const restartButton = document.querySelector('.restart-btn');
+
+            stopCatGameLoop();
+            track.classList.remove('stopped');
+            if (catGame.winnerTimeoutId) {
+                clearTimeout(catGame.winnerTimeoutId);
+                catGame.winnerTimeoutId = null;
+            }
+
+            catGame.over = false;
+            catGame.won = false;
+            catGame.allowJumpSfx = true;
+            catGame.jumpHeld = false;
+            catGame.lastJumpSfxAt = 0;
+            catGame.nextJumpInputTime = 0;
+            catGame.catY = 0;
+            catGame.catVelY = 0;
+            catGame.obstacleTimer = 0;
+            catGame.distance = 0;
+            catGame.lastTime = 0;
+            catGame.heartCollected = false;
+
+            catGame.obstacles.forEach((obstacle) => obstacle.el.remove());
+            catGame.obstacles = [];
+
+            stopAllGameSfx();
+
+            catGame.groundY = Math.max(36, Math.round(track.clientHeight * 0.18));
+            groundLine.style.bottom = `${catGame.groundY - 4}px`;
+            finishLine.style.bottom = `${catGame.groundY}px`;
+            heart.style.bottom = `${catGame.groundY + 6}px`;
+
+            cat.src = 'game/runningcat.gif';
+            cat.classList.remove('crying');
+            cat.style.bottom = `${catGame.groundY}px`;
+
+            catGame.finishX = track.clientWidth + catGame.finishDistance;
+            finishLine.style.left = `${catGame.finishX}px`;
+            heart.style.left = `${catGame.finishX + 18}px`;
+            heart.classList.remove('collected');
+            heart.style.display = 'block';
+
+            status.textContent = 'Reach the heart. One life only.';
+            message.style.display = 'none';
+            message.textContent = '';
+            message.classList.remove('centered');
+            jumpButton.style.display = 'inline-block';
+            restartButton.style.display = 'none';
+
+            catGame.active = true;
+            catGame.rafId = requestAnimationFrame(runCatGameFrame);
+        }
+
+        function spawnObstacle() {
+            const track = document.getElementById('catGameTrack');
+            const obstacle = document.createElement('div');
+            const variants = [
+                { type: 'rock', width: 38 + Math.random() * 14, height: 34 + Math.random() * 16 },
+                { type: 'stump', width: 28 + Math.random() * 12, height: 48 + Math.random() * 24 },
+                { type: 'bush', width: 44 + Math.random() * 16, height: 32 + Math.random() * 14 }
+            ];
+            const variant = variants[Math.floor(Math.random() * variants.length)];
+            const width = variant.width;
+            const height = variant.height;
+
+            obstacle.className = `game-obstacle ${variant.type}`;
+
+            obstacle.style.width = `${width}px`;
+            obstacle.style.height = `${height}px`;
+            obstacle.style.left = `${track.clientWidth + 20}px`;
+            obstacle.style.bottom = `${catGame.groundY}px`;
+
+            track.appendChild(obstacle);
+
+            catGame.obstacles.push({
+                el: obstacle,
+                x: track.clientWidth + 20,
+                width,
+                height
+            });
+        }
+
+        function attemptJump(now) {
+            if (!catGame.active || catGame.over || catGame.won) {
+                return false;
+            }
+
+            if (now < catGame.nextJumpInputTime) {
+                return false;
+            }
+
+            if (catGame.catY === 0) {
+                catGame.nextJumpInputTime = now + 70;
+                catGame.catVelY = catGame.jumpPower;
+                playJumpSfx();
+                return true;
+            }
+
+            return false;
+        }
+
+        function jumpCat() {
+            attemptJump(performance.now());
+        }
+
+        function handleTrackTap(event) {
+            if (event.target.closest('button')) {
+                return;
+            }
+            jumpCat();
+        }
+
+        function intersects(a, b) {
+            return a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+        }
+
+        function runCatGameFrame(timestamp) {
+            if (!catGame.active) {
+                return;
+            }
+
+            const track = document.getElementById('catGameTrack');
+            const cat = document.getElementById('runnerCat');
+            const finishLine = document.getElementById('finishLine');
+            const heart = document.getElementById('gameHeart');
+
+            if (!catGame.lastTime) {
+                catGame.lastTime = timestamp;
+            }
+
+            const delta = Math.min(2, (timestamp - catGame.lastTime) / 16.67);
+            catGame.lastTime = timestamp;
+
+            catGame.distance += catGame.worldSpeed * delta;
+            catGame.obstacleTimer += (timestamp - (timestamp - 16.67 * delta));
+
+            if (
+                catGame.distance < catGame.finishDistance - 260 &&
+                catGame.obstacleTimer >= catGame.obstacleSpawnMs
+            ) {
+                spawnObstacle();
+                catGame.obstacleTimer = 0;
+                catGame.obstacleSpawnMs = 820 + Math.random() * 500;
+            }
+
+            catGame.catVelY -= catGame.gravity * delta;
+            catGame.catY += catGame.catVelY * delta;
+
+            if (catGame.catY < 0) {
+                catGame.catY = 0;
+                catGame.catVelY = 0;
+            }
+
+            if (catGame.jumpHeld && catGame.catY === 0) {
+                attemptJump(performance.now());
+            }
+
+            cat.style.bottom = `${catGame.groundY + catGame.catY}px`;
+
+            catGame.obstacles = catGame.obstacles.filter((obstacle) => {
+                obstacle.x -= catGame.worldSpeed * delta;
+                obstacle.el.style.left = `${obstacle.x}px`;
+
+                if (obstacle.x + obstacle.width < -10) {
+                    obstacle.el.remove();
+                    return false;
+                }
+
+                return true;
+            });
+
+            catGame.finishX -= catGame.worldSpeed * delta;
+            finishLine.style.left = `${catGame.finishX}px`;
+            heart.style.left = `${catGame.finishX + 18}px`;
+
+            const catRect = {
+                x: track.clientWidth * 0.18 + 10,
+                y: track.clientHeight - (catGame.groundY + catGame.catY) - cat.clientHeight + 10,
+                width: cat.clientWidth - 18,
+                height: cat.clientHeight - 10
+            };
+
+            for (const obstacle of catGame.obstacles) {
+                const obstacleRect = {
+                    x: obstacle.x,
+                    y: track.clientHeight - catGame.groundY - obstacle.height,
+                    width: obstacle.width,
+                    height: obstacle.height
+                };
+
+                if (intersects(catRect, obstacleRect)) {
+                    onCatGameOver();
+                    return;
+                }
+            }
+
+            const catFrontX = catRect.x + catRect.width;
+            const finishLinePassed = catFrontX >= catGame.finishX;
+
+            if (finishLinePassed) {
+                onHeartCollected();
+                return;
+            }
+
+            if (!catGame.heartCollected) {
+                const heartRect = {
+                    x: catGame.finishX + 18,
+                    y: track.clientHeight - catGame.groundY - heart.clientHeight,
+                    width: heart.clientWidth,
+                    height: heart.clientHeight
+                };
+
+                if (intersects(catRect, heartRect)) {
+                    onHeartCollected();
+                    return;
+                }
+            }
+
+            catGame.rafId = requestAnimationFrame(runCatGameFrame);
+        }
+
+        function onCatGameOver() {
+            const cat = document.getElementById('runnerCat');
+            const track = document.getElementById('catGameTrack');
+            const status = document.getElementById('gameStatus');
+            const message = document.getElementById('gameMessage');
+            const jumpButton = document.querySelector('.jump-btn');
+            const restartButton = document.querySelector('.restart-btn');
+
+            catGame.over = true;
+            catGame.allowJumpSfx = false;
+            catGame.jumpHeld = false;
+            jumpSfxPool.forEach((sound) => {
+                sound.pause();
+                sound.currentTime = 0;
+            });
+            cat.src = 'game/gameovercat.gif';
+            cat.classList.add('crying');
+            status.textContent = 'Game Over';
+            message.textContent = 'Oh no! Try again.';
+            message.classList.add('centered');
+            message.style.display = 'block';
+            playSfx(gameOverSfx);
+            track.classList.add('stopped');
+            jumpButton.style.display = 'none';
+            restartButton.style.display = 'inline-block';
+            stopCatGameLoop();
+        }
+
+        function onHeartCollected() {
+            const cat = document.getElementById('runnerCat');
+            const track = document.getElementById('catGameTrack');
+            const heart = document.getElementById('gameHeart');
+            const status = document.getElementById('gameStatus');
+            const message = document.getElementById('gameMessage');
+            const jumpButton = document.querySelector('.jump-btn');
+            const restartButton = document.querySelector('.restart-btn');
+
+            catGame.won = true;
+            catGame.heartCollected = true;
+            catGame.allowJumpSfx = false;
+            catGame.jumpHeld = false;
+            jumpSfxPool.forEach((sound) => {
+                sound.pause();
+                sound.currentTime = 0;
+            });
+            status.textContent = 'You made it!';
+            heart.classList.add('collected');
+            cat.src = 'game/happycat.gif';
+            cat.classList.remove('crying');
+
+            playSfx(collectSfx);
+            catGame.winnerTimeoutId = setTimeout(() => {
+                playSfx(winnerSfx);
+                catGame.winnerTimeoutId = null;
+            }, 250);
+
+            message.textContent = 'Well done, my heart is yours!';
+            message.classList.add('centered');
+            message.style.display = 'block';
+            track.classList.add('stopped');
+            jumpButton.style.display = 'none';
+            restartButton.style.display = 'inline-block';
+
+            stopCatGameLoop();
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (!document.getElementById('catGamePage').classList.contains('active')) {
+                return;
+            }
+
+            if (event.code === 'Space' || event.code === 'ArrowUp') {
+                event.preventDefault();
+                if (event.repeat) {
+                    return;
+                }
+                catGame.jumpHeld = true;
+                jumpCat();
+            }
+        });
+
+        document.addEventListener('keyup', (event) => {
+            if (event.code === 'Space' || event.code === 'ArrowUp') {
+                catGame.jumpHeld = false;
+            }
+        });
+
+        window.addEventListener('blur', () => {
+            catGame.jumpHeld = false;
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                catGame.jumpHeld = false;
+            }
+        });
+    </script>
+</body>
+</html>
